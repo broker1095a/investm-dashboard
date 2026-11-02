@@ -486,7 +486,7 @@
     // STATIC DATA (for non-crypto tabs)
     // ================================================================
     const DATA = {
-        FAB: { Depo: 9695901, bonds: 22753000, stocks: 32329855, btcQty: 1717.65, bondsBreakdown: [
+        FAB: { Depo: 4695901, bonds: 22753000, stocks: 37329854, stocksAk: 5000000, btcQty: 1717.65, bondsBreakdown: [
             { name: "FAB_IY_Joseph", value: 22753000 },
             { name: "FAB_AK_Joseph", value: 5050295 }
         ]},
@@ -882,11 +882,16 @@
         for (let i = 0; i < ks.length; i++) {
             const k = ks[i], v = stocksP[k], p = v / tStocks * 100, c = colors[i % colors.length];
             h += '<tr><td><div class="asset-name"><span class="color-dot" style="background:'+c+'"></span>'+k+'</div></td><td class="align-right">'+fU(v)+'</td><td class="align-right">'+p.toFixed(1)+'%</td><td class="pct-bar-cell"><div class="pct-bar-bg"><div class="pct-bar-fill" style="width:'+p+'%;background:'+c+'"></div></div></td></tr>';
-            if (DATA[k] && DATA[k].stocksBreakdown) {
-                for (let sub of DATA[k].stocksBreakdown) {
-                    const sp = sub.value / tStocks * 100;
-                    h += '<tr class="sub-row"><td>↳ '+sub.name+'</td><td class="align-right">'+fU(sub.value)+'</td><td class="align-right">'+sp.toFixed(1)+'%</td><td></td></tr>';
-                }
+            let subs = (DATA[k] && DATA[k].stocksBreakdown) ? DATA[k].stocksBreakdown.slice() : [];
+            if (DATA[k] && DATA[k].stocksAk) {
+                subs = [
+                    { name: "FAB_AK", value: DATA[k].stocksAk },
+                    { name: "FAB_IY", value: v - DATA[k].stocksAk }
+                ];
+            }
+            for (let sub of subs) {
+                const sp = sub.value / tStocks * 100;
+                h += '<tr class="sub-row"><td>↳ '+sub.name+'</td><td class="align-right">'+fU(sub.value)+'</td><td class="align-right">'+sp.toFixed(1)+'%</td><td></td></tr>';
             }
         }
         h += '<tr class="total-row"><td>TOTAL</td><td class="align-right">'+fU(tStocks)+'</td><td class="align-right">100%</td><td></td></tr>';

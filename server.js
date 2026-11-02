@@ -30,7 +30,7 @@ const PORTFOLIO_AVG_PRICE = Math.round(PORTFOLIO_INVESTED / PORTFOLIO_BTC);
 const FAB_STOCKS = [
     { ticker: 'NBIS', name: 'Nebius Group',       qty:  36400, avg_price: 169.65, invested:  6175434 },
     { ticker: 'STX',  name: 'Seagate Technology', qty:  12800, avg_price: 672.06, invested:  8602412 },
-    { ticker: 'SKHY', name: 'SK Hynix',           qty: 103500, avg_price: 140.60, invested: 14552155 },
+    { ticker: 'SKHY', name: 'SK Hynix',           qty: 137396, avg_price: 142.31, invested: 19552154 },
     { ticker: 'GOOGL', name: 'Alphabet / Google',  qty:  10507, avg_price: 285.51, invested:  2999854 }
 ];
 // Часть покупок профинансирована кредитом FAB. Сумма показывается припиской
