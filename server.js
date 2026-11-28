@@ -35,7 +35,7 @@ const FAB_STOCKS = [
 ];
 // Часть покупок профинансирована кредитом FAB. Сумма показывается припиской
 // на вкладке «Акции» и НЕ вычитается из итогов — в дэшборде отражены инвестиции.
-const FAB_STOCKS_CREDIT = 12546026;
+const FAB_STOCKS_CREDIT = 8946026;
 const FAB_STOCKS_INVESTED = FAB_STOCKS.reduce((a, p) => a + p.invested, 0);
 
 // ─── Cache ───
